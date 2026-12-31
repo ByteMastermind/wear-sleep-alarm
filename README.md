@@ -14,6 +14,9 @@ Connect the watch over adb, then run:
 
 ```
 ./gradlew installDebug
+adb shell appops set com.bytemastermind.smartalarm SYSTEM_ALERT_WINDOW allow
 ```
+
+The second command lets the Stop screen open while the watch is dark. Galaxy watches have no setting for it.
 
 Open **Smart Alarm** on the watch, set the sleep time and tap **Turn on**.

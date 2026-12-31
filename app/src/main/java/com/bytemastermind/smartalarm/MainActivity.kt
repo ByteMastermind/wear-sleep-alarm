@@ -5,6 +5,7 @@ import android.Manifest.permission.POST_NOTIFICATIONS
 import android.content.Intent
 import android.os.Bundle
 import android.text.format.DateFormat
+import android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,7 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -45,6 +46,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val ringing by RingService.ringing.collectAsState()
+            LaunchedEffect(ringing) {
+                if (ringing) window.addFlags(FLAG_KEEP_SCREEN_ON) else window.clearFlags(FLAG_KEEP_SCREEN_ON)
+            }
             MaterialTheme {
                 AppScaffold {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -59,7 +63,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun BoxScope.RingScreen(onStop: () -> Unit) {
-    Text("Time to wake up", Modifier.keepScreenOn(), style = MaterialTheme.typography.titleLarge)
+    Text("Time to wake up", style = MaterialTheme.typography.titleLarge)
     EdgeButton(onStop, Modifier.align(Alignment.BottomCenter)) { Text("Stop") }
 }
 

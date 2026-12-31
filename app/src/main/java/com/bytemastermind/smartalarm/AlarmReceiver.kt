@@ -9,7 +9,7 @@ class AlarmReceiver : BroadcastReceiver() {
         when (intent.action) {
             Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED -> context.smartAlarm.restore()
             else -> {
-                context.startForegroundService(Intent(context, RingService::class.java))
+                RingService.start(context)
                 context.smartAlarm.update { it.reset(System.currentTimeMillis()) }
             }
         }
